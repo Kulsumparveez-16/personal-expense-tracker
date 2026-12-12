@@ -48,4 +48,9 @@ class ExpenseStoreTest {
     @Test void escapesUserInput() {
         assertEquals("&lt;script&gt;", ExpenseApp.escape("<script>"));
     }
+    @Test void rejectsEmptyDescription() {
+        assertThrows(IllegalArgumentException.class, () ->
+                     ExpenseStore.validate(
+                         LocalDate.now(), "", "Food", "100"));
+    }
 }
