@@ -128,7 +128,7 @@ button:hover{background:#11594c}.delete{background:#a23f39;width:auto;padding:7p
 table{border-collapse:collapse;width:100%%;font-size:14px;text-align:left}th{color:#627577;font-size:12px;text-transform:uppercase;letter-spacing:.06em}td,th{padding:12px 8px;border-bottom:1px solid #edf1f1}.tag{background:#e4f2ed;color:#145e53;padding:4px 8px;border-radius:12px}.money{font-weight:700;white-space:nowrap}.empty{text-align:center;color:#627577}.alert{padding:10px;border-radius:8px;background:#fff0ef;color:#973b35}.table-wrap{overflow-x:auto}
 footer{color:#627577;text-align:center;font-size:12px;padding:0 0 24px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:14px}.stat strong{font-size:23px}}
-</style></head><body><header><div><p>PERSONAL FINANCE • DEMO</p><h1>Expense Tracker</h1><p>Record expenses and see where your money goes.</p></div></header>
+</style></head><body><header><div><p>PERSONAL FINANCE • DEMO</p><h1>Personal Expense Tracker</h1><p>Record expenses and see where your money goes.</p></div></header>
 <main><section class="stats"><div class="stat"><span>Total expenses</span><strong>₹ %s</strong></div><div class="stat"><span>Transactions</span><strong>%s</strong></div></section>
 <section class="grid"><div class="panel"><h2>Add an expense</h2>%s<form method="post" action="/expenses">
 <label for="description">Description</label><input id="description" name="description" maxlength="100" placeholder="e.g. Bus ticket" required>
