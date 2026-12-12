@@ -177,7 +177,7 @@ public final class ExpenseApp {
     }
     private static String authShell(String title, String intro, String content) {
         return """
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Expense Tracker</title>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expense Tracker</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef4f2;color:#172a2e;font:16px system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
 .auth{width:min(940px,100%%);display:grid;grid-template-columns:1fr 1fr;background:white;border:1px solid #d5e4df;box-shadow:0 25px 75px #123d3b18;border-radius:24px;overflow:hidden}
