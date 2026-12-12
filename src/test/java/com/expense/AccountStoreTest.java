@@ -35,4 +35,24 @@ class AccountStoreTest {
         assertEquals(1, new AccountStore(temp).expenses("alice").all().size());
         assertThrows(IllegalArgumentException.class, () -> accounts.register("../unsafe", "long enough password"));
     }
+    @Test void deleteAccountRequiresPasswordAndRemovesOnlyOwnData() throws Exception {
+        var accounts = new AccountStore(temp);
+        String recovery = accounts.register("alice", "alice test password");
+        accounts.register("bob", "bob test password");
+        accounts.expenses("alice").add(ExpenseStore.validate(LocalDate.now(), "Bus", "Travel", "20"));
+        accounts.expenses("bob").add(ExpenseStore.validate(LocalDate.now(), "Books", "Education", "50"));
+        assertFalse(accounts.deleteAccount("alice", "wrong password"));
+        assertEquals(1, accounts.expenses("alice").all().size());
+        assertTrue(accounts.deleteAccount("alice", "alice test password"));
+        assertFalse(Files.exists(temp.resolve("accounts/alice.properties")));
+        assertFalse(Files.exists(temp.resolve("users/alice/expenses.tsv")));
+        assertNull(accounts.authenticate("alice", "alice test password"));
+        assertNull(accounts.reset("alice", recovery, "replacement password"));
+        assertEquals("bob", accounts.authenticate("bob", "bob test password"));
+        assertEquals(1, accounts.expenses("bob").all().size());
+        accounts.register("alice", "new alice password");
+        assertTrue(accounts.expenses("alice").all().isEmpty());
+        assertTrue(new AccountStore(temp).expenses("alice").all().isEmpty());
+        assertEquals(1, new AccountStore(temp).expenses("bob").all().size());
+    }
 }

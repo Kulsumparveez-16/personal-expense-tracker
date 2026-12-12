@@ -93,6 +93,16 @@ public final class AccountStore {
             return null;
         return save(name, newPassword);
     }
+    /** Deletes only the authenticated account and its own expense file. */
+    public synchronized boolean deleteAccount(String rawName, String password) throws IOException {
+        String name = authenticate(rawName, password);
+        if (name == null) return false;
+        // Remove expenses first: if this fails, the account still exists and can retry.
+        Files.deleteIfExists(root.resolve("users").resolve(name).resolve("expenses.tsv"));
+        stores.remove(name);
+        Files.delete(account(name));
+        return true;
+    }
     public synchronized ExpenseStore expenses(String name) throws IOException {
         name = username(name);
         if (!Files.exists(account(name))) throw new IllegalArgumentException("Unknown account.");
