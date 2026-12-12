@@ -14,7 +14,7 @@ pipeline {
     }
     environment {
         // Replace with your Docker Hub username.
-        DOCKER_REPO = 'YOUR_DOCKERHUB_USERNAME/expense-tracker'
+        DOCKER_REPO = 'kulsumparveez/expense-tracker'
         APP_NAME = 'expense-tracker'
         SMOKE_NAME = 'expense-tracker-smoke'
     }
