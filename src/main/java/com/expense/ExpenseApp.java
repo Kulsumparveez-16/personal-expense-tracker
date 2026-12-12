@@ -248,7 +248,7 @@ footer{color:#627577;text-align:center;font-size:12px;padding:0 0 24px}
         x.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
         x.getResponseHeaders().set("Cache-Control", "no-store");
         x.getResponseHeaders().set("X-Frame-Options", "DENY");
-        x.getResponseHeaders().set("Referrer-Policy", "no-referrer");
+        x.getResponseHeaders().set("Referrer-Policy", "same-origin");
         x.sendResponseHeaders(status, bytes.length);
         try (var out = x.getResponseBody()) { out.write(bytes); }
     }
