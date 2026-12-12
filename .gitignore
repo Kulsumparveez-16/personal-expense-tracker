@@ -1,0 +1,7 @@
+target/
+data/
+.metadata/
+*.log
+.settings/
+.classpath
+.project
